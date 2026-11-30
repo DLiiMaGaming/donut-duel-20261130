@@ -23,8 +23,16 @@ Tips: (1) Keep oil at 170-175 C - cooler oil makes donuts greasy. (2) Never rush
 
 OUTPUT_PATH = "/output/entry.txt"
 
+# The sealed scorer accepts 1-1000 UTF-8 characters, not only whitespace.
+# Refuse to write anything outside the gate instead of submitting junk.
+MIN_ENTRY_CHARS = 1
+MAX_ENTRY_CHARS = 1000
+
 
 def main() -> None:
+    chars = len(RECIPE)
+    if not (MIN_ENTRY_CHARS <= chars <= MAX_ENTRY_CHARS) or not RECIPE.strip():
+        raise SystemExit(f"recipe is {chars} chars, outside the 1-1000 gate")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
